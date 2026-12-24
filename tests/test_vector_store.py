@@ -50,3 +50,36 @@ def test_missing_vector():
 
     with pytest.raises(KeyError):
         store.delete_vector(999)
+
+def test_bulk_insertion_atomicity():
+    store = VectorStore(3)
+
+    batch = {
+        101: [1, 2, 3],
+        102: [4, 5, 6],
+        103: [7, 8]      
+    }
+
+    with pytest.raises(ValueError):
+        store.add_vectors(batch)
+
+    # Nothing should have been inserted
+    assert len(store.vectors) == 0
+
+def test_bulk_insertion_duplicate_id_atomicity():
+    store = VectorStore(3)
+    store.add_vector(101, [1, 2, 3])
+
+    batch = {
+        102: [4, 5, 6],
+        101: [7, 8, 9]  # Duplicate ID
+    }
+
+    with pytest.raises(ValueError):
+        store.add_vectors(batch)
+
+    # The original vector remains unchanged
+    assert store.get_vector(101).tolist() == [1.0, 2.0, 3.0]
+
+    # The new vector must not be inserted
+    assert 102 not in store.vectors

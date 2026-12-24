@@ -36,3 +36,24 @@ class VectorStore:
             raise KeyError("Vector ID not found")
 
         del self.vectors[vector_id]
+
+    # Bulk insertion of vectors (either all or nothing)
+    def add_vectors(self, vectors):
+
+        # First loop to validate every vector
+        for vector_id, vector in vectors.items():
+
+            if vector_id in self.vectors:
+                raise ValueError(f"Vector ID {vector_id} already exists")
+
+            vector = np.asarray(vector, dtype=float)
+
+            if vector.ndim != 1:
+                raise ValueError(f"Vector {vector_id} must be one-dimensional")
+
+            if len(vector) != self.dimension:
+                raise ValueError(f"Vector {vector_id} has incorrect dimensions")
+
+        # Second loop to insert only after all vectors pass validation
+        for vector_id, vector in vectors.items():
+            self.vectors[vector_id] = np.asarray(vector, dtype=float)
