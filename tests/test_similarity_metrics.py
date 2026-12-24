@@ -1,10 +1,13 @@
-
+import numpy as np
 import pytest
 
 from src.similarity_metrics import (
     euclidean_distance,
     cosine_similarity,
-    dot_product
+    dot_product,
+    euclidean_distances,
+    cosine_similarities,
+    dot_products
 )
 
 
@@ -42,3 +45,41 @@ def test_cosine_zero_vector():
 def test_multidimensional_input():
     with pytest.raises(ValueError):
         euclidean_distance([[1, 2]], [[3, 4]])
+
+def test_euclidean_distances():
+    query = np.array([1, 2])
+    matrix = np.array([
+        [1, 2],
+        [4, 6],
+        [2, 2]
+    ])
+
+    result = euclidean_distances(query, matrix)
+
+    assert np.allclose(result, [0, 5, 1])
+
+
+def test_cosine_similarities():
+    query = np.array([1, 0])
+    matrix = np.array([
+        [1, 0],
+        [0, 1],
+        [-1, 0]
+    ])
+
+    result = cosine_similarities(query, matrix)
+
+    assert np.allclose(result, [1, 0, -1])
+
+
+def test_dot_products():
+    query = np.array([1, 2])
+    matrix = np.array([
+        [1, 2],
+        [3, 4],
+        [5, 6]
+    ])
+
+    result = dot_products(query, matrix)
+
+    assert np.allclose(result, [5, 11, 17])

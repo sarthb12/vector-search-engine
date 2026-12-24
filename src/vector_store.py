@@ -57,3 +57,17 @@ class VectorStore:
         # Second loop to insert only after all vectors pass validation
         for vector_id, vector in vectors.items():
             self.vectors[vector_id] = np.asarray(vector, dtype=float)
+
+    def get_all_vectors(self):
+        # Return vector IDs and their corresponding vectors as a matrix.
+
+        ids = list(self.vectors.keys())
+
+        if not ids:
+            return ids, np.empty((0, self.dimension))
+
+        matrix = np.array([
+            self.vectors[vector_id] for vector_id in ids
+        ])
+
+        return ids, matrix

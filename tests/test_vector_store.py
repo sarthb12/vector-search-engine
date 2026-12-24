@@ -83,3 +83,25 @@ def test_bulk_insertion_duplicate_id_atomicity():
 
     # The new vector must not be inserted
     assert 102 not in store.vectors
+
+
+def test_get_all_vectors():
+    store = VectorStore(3)
+
+    store.add_vector(101, [1, 2, 3])
+    store.add_vector(102, [4, 5, 6])
+
+    ids, matrix = store.get_all_vectors()
+
+    assert ids == [101, 102]
+    assert matrix.shape == (2, 3)
+    assert matrix.tolist() == [[1, 2, 3], [4, 5, 6]]
+
+
+def test_get_all_vectors_empty_store():
+    store = VectorStore(3)
+
+    ids, matrix = store.get_all_vectors()
+
+    assert ids == []
+    assert matrix.shape == (0, 3)

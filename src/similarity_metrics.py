@@ -47,3 +47,39 @@ def dot_product(vector_a, vector_b):
     vector_a, vector_b = _validate_vectors(vector_a, vector_b)
 
     return np.sum(vector_a * vector_b)
+
+
+def euclidean_distances(query_vector, vector_matrix):
+    """Calculate Euclidean distances from one query to all stored vectors."""
+
+    query_vector = np.asarray(query_vector, dtype=float)
+    vector_matrix = np.asarray(vector_matrix, dtype=float)
+
+    return np.sqrt(np.sum((vector_matrix - query_vector) ** 2, axis=1))
+
+
+def cosine_similarities(query_vector, vector_matrix):
+    """Calculate cosine similarities from one query to all stored vectors."""
+
+    query_vector = np.asarray(query_vector, dtype=float)
+    vector_matrix = np.asarray(vector_matrix, dtype=float)
+
+    query_magnitude = np.linalg.norm(query_vector)
+    vector_magnitudes = np.linalg.norm(vector_matrix, axis=1)
+
+    if query_magnitude == 0 or np.any(vector_magnitudes == 0):
+        raise ValueError("Cosine similarity is undefined for zero vectors")
+
+    dot_products = vector_matrix @ query_vector
+
+    return dot_products / (vector_magnitudes * query_magnitude)
+
+
+def dot_products(query_vector, vector_matrix):
+    """Calculate dot products from one query to all stored vectors."""
+
+    query_vector = np.asarray(query_vector, dtype=float)
+    vector_matrix = np.asarray(vector_matrix, dtype=float)
+
+    return vector_matrix @ query_vector
+
